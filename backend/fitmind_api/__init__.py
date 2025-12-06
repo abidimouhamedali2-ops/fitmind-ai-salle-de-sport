@@ -1,0 +1,2 @@
+# FitMind AI Django Project
+

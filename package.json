@@ -1,0 +1,33 @@
+{
+    "name": "fitmind-ai",
+    "version": "1.0.0",
+    "description": "FitMind AI - AI-powered fitness coaching platform",
+    "private": true,
+    "scripts": {
+        "dev": "npm run dev:frontend",
+        "dev:frontend": "cd frontend && npm run dev",
+        "dev:backend": "cd backend && python3 manage.py runserver",
+        "dev:both": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+        "install:all": "npm run install:frontend && npm run install:backend",
+        "install:frontend": "cd frontend && npm install",
+        "install:backend": "cd backend && pip3 install -r requirements.txt",
+        "build": "cd frontend && npm run build",
+        "lint": "cd frontend && npm run lint",
+        "test": "npm run test:frontend && npm run test:backend",
+        "test:frontend": "cd frontend && npm run test",
+        "test:backend": "cd backend && python3 manage.py test",
+        "check": "npm run lint && cd backend && python3 manage.py check"
+    },
+    "keywords": [
+        "fitness",
+        "ai",
+        "coaching",
+        "nextjs",
+        "django"
+    ],
+    "author": "FitMind AI Team",
+    "license": "MIT",
+    "devDependencies": {
+        "concurrently": "^8.2.2"
+    }
+}

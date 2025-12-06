@@ -1,0 +1,117 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { ArrowLeft, Cpu, Zap, Shield, TrendingUp } from 'lucide-react';
+import Link from 'next/link';
+
+export default function PlatformPage() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
+      {/* Header */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-black/10 backdrop-blur-xl border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Retour à l'accueil
+          </Link>
+          <div className="flex items-center gap-2">
+            <Cpu className="w-5 h-5 text-orange-400" />
+            <span className="font-semibold text-white">Plateforme FitMind AI</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Hero Section */}
+      <section className="pt-24 pb-12 px-6">
+        <div className="max-w-7xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-4"
+          >
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
+              Notre
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-pink-400 ml-4">
+                Plateforme
+              </span>
+            </h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Découvrez la technologie derrière FitMind AI et comment notre plateforme révolutionne le coaching fitness.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-12 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: <Zap className="w-6 h-6" />,
+                title: 'Ultra-Rapide',
+                description: 'Traitement instantané des données pour des réponses en temps réel',
+                gradient: 'from-yellow-500 to-orange-500',
+              },
+              {
+                icon: <Shield className="w-6 h-6" />,
+                title: 'Sécurisée',
+                description: 'Protection des données avec cryptage de bout en bout',
+                gradient: 'from-green-500 to-emerald-500',
+              },
+              {
+                icon: <TrendingUp className="w-6 h-6" />,
+                title: 'Scalable',
+                description: 'Architecture qui grandit avec votre succès',
+                gradient: 'from-blue-500 to-cyan-500',
+              },
+              {
+                icon: <Cpu className="w-6 h-6" />,
+                title: 'IA Avancée',
+                description: 'Algorithmes de pointe pour des recommandations précises',
+                gradient: 'from-purple-500 to-pink-500',
+              },
+            ].map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="p-6 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20"
+              >
+                <div
+                  className={`w-12 h-12 rounded-xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center text-white mb-4`}
+                >
+                  {feature.icon}
+                </div>
+                <h3 className="font-semibold text-white mb-2">{feature.title}</h3>
+                <p className="text-sm text-gray-300">{feature.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-12 px-6">
+        <div className="max-w-4xl mx-auto text-center p-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-pink-500/10 border border-orange-500/20 backdrop-blur-xl">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Prêt à explorer notre plateforme ?
+          </h2>
+          <p className="text-gray-300 mb-6">
+            Commencez votre voyage vers une meilleure forme physique aujourd'hui.
+          </p>
+          <Link
+            href="/register-unified"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-orange-500 to-pink-500 rounded-xl text-white font-semibold shadow-lg shadow-orange-500/25"
+          >
+            Commencer gratuitement
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}
